@@ -1,104 +1,87 @@
-# Yifan Yang — Personal Website
+# Yifan Yang
 
-A personal portfolio and writing site for Yifan Yang. It brings together a short biography, selected analytics work, independent projects, blog posts, and contact links.
+The personal website of Yifan Yang.
 
-The site is built as a static website. Page content lives mainly in Markdown files under `draft/`, while the page layouts and visual design live in `client/src/`.
+The site is organized around one line: **I turn business and customer questions into measurable problems, clearer decisions, and better products.** The public thread is **AI × Business × Data × Product**. The shorter form of that commitment is **Make the path visible**: analysis should help someone decide what to do next, not only describe what already happened.
 
-## What’s on the site
+The path on the site is the one in the record. Yifan studied financial management at Donghua University and luxury brand management at Rennes School of Business, then the data analyst program at Hyper Island. Since 2023 the analytics work has been in Stockholm, from contract analysis through e-commerce, measurement implementation, and product analysis. Each job page says what was done, which tools were used, and where a result is unpublished. Shining, a personal product in progress, is the current work and is not an employer.
 
-- **Home** — introduction, approach to analytics, selected work, and topics being explored.
-- **About** — biography, education, career path, selected work, languages, and tools.
-- **Projects** — independently built products and tools, including Shining.
-- **Blog** — articles and notes on analytics, business domains, product work, and AI.
-- **Contact** — email and professional profile links.
-- **Work pages** — case studies for professional roles, linked from About and the home page.
+The homepage states the idea and points to the work. About holds the biography and the path. Jobs, the project, and notes stay in `draft/` so the site does not keep a second copy of that wording.
 
-## Run locally
+Repository: [github.com/yifan611/personal_website](https://github.com/yifan611/personal_website)
 
-You need Node.js and pnpm. From the repository root:
+The live address is added here when the site is deployed.
+
+## Public pages
+
+**Home.** The headline, a portrait, what Yifan does now and previously, selected work, the working method (Frame, Measure, Interpret, Enable), and questions that are not yet essays. The header and footer are shared with the other pages.
+
+**About** (`/about`). Biography, the path from study through the Stockholm roles to Shining, selected work, and languages and tools. The homepage points here. This page holds the detail.
+
+**Work** (`/work/<name>`). One page for each role: Volvo Group, Data Edge, Circulaire, Rocket Revenue, and Brite Payments. `/work` opens the work list on About. A page stays at the level that is safe to share. Where a source states an outcome without a figure, the page does not add a number.
+
+**Projects** (`/projects` and `/projects/<name>`). Things Yifan is building. Shining is the published project and is marked in progress. `/work/shining` redirects to `/projects/shining`.
+
+**Blog** (`/notes` and `/notes/<name>`). The navigation label is Blog. A note is a markdown file in `draft/notes/`. `draft: true` keeps it off the site. No note is published yet. The questions on the homepage are the list until one is written.
+
+**Contact** (`/contact`). Email, LinkedIn, and GitHub for product analytics and business analytics roles.
+
+**llms.txt** (`/llms.txt`). A factual index for search and AI assistants, generated from the same draft files as the pages.
+
+## Stack
+
+- Frontend: React 18, TypeScript, Vite, Tailwind CSS v4, and a small shadcn-style button
+- Routing: Wouter, with one static HTML file per route written at build time
+- Content: Markdown and `profile.json` in `draft/`, read at dev and build time
+- Deployment: static output in `dist/`, published with the settings in `vercel.json`
+- Checks: `pnpm check` for TypeScript, `pnpm test` for routes and draft content
+
+## Local development
+
+From the repository root:
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev        # http://127.0.0.1:5173/
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The development server updates the site as you edit files.
-
-## Update the content
-
-Most public content is kept in `draft/` so it can be edited without changing page components.
-
-| To update | Edit |
+| Command | What it does |
 | --- | --- |
-| Home page wording and section labels | `client/src/content/home.ts` and `client/src/content/pages.ts` |
-| Biography and career path | `draft/about.md` |
-| Job case study | The matching file in `draft/projects/` |
-| Project such as Shining | The matching file in `draft/projects/` |
-| Email, LinkedIn, GitHub, languages, or tools | `draft/profile.json` |
-| Blog post | Add a Markdown file in `draft/notes/` |
-| Page layout or navigation | Files in `client/src/pages/` and `client/src/components/` |
-| Colors, typography, and spacing | `client/src/styles/tokens.css` and `client/src/styles/` |
+| `pnpm check` | TypeScript check |
+| `pnpm test` | Route and content checks |
+| `pnpm build` | Check, then a production build with one HTML file per page |
+| `pnpm preview` | Serve that build at http://127.0.0.1:4173/ |
+| `pnpm format` | Format code with Prettier. It leaves `draft/` alone |
 
-### Add a project
-
-Copy an existing file in `draft/projects/`, give the copy a descriptive filename, and set `kind: project` in its front matter. The filename becomes the page address, for example `draft/projects/my-tool.md` becomes `/projects/my-tool`.
-
-### Add a blog post
-
-Create a Markdown file in `draft/notes/` with a title, description, and date:
-
-```md
----
-title: A clear title
-description: A short summary of the post.
-date: 2026-12-18
-draft: true
----
-
-Write the post here.
-```
-
-Keep `draft: true` while the post is unfinished. Remove that line when it is ready to appear on the Blog page.
-
-For fuller editing guidance, see [`docs/editing.md`](docs/editing.md).
-
-## Useful commands
-
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Start the local development site |
-| `pnpm check` | Check TypeScript for errors |
-| `pnpm test` | Run content and route checks |
-| `pnpm build` | Create the static production site in `dist/` |
-| `pnpm preview` | Preview the production build locally |
-| `pnpm format` | Format project files with Prettier |
+Before treating a change as ready, run `pnpm check` and `pnpm test`. Use `pnpm build` when the change affects a page, a route, or the build itself, then open the changed URL with `pnpm preview`.
 
 ## Project structure
 
-```text
-client/
-  public/             Static images and icons
-  src/
-    components/       Shared site and home page components
-    content/          Home page copy, page labels, and routes
-    pages/            Page views
-    styles/           Global styles and design tokens
-docs/
-  editing.md          Detailed content editing guide
-draft/
-  about.md            Biography and career path
-  projects/           Work case studies and independent projects
-  notes/              Blog posts and the post template
-  profile.json        Contact details, languages, and tools
-scripts/              Content loading and static page generation
-tests/                Content checks
+```
+client/src/pages/         Home, About, Projects, Blog, Contact, job pages
+client/src/components/home/   One homepage section each
+client/src/components/site/   Header, footer, and links
+client/src/content/       Homepage wording and page labels
+client/public/            Portrait and tab icon
+draft/                    About, jobs, projects, notes, profile, llms.txt
+scripts/                  Reads draft/ and writes one HTML file per route
+tests/                    Checks that routes still match the draft files
+docs/editing.md           Where to edit a page
 ```
 
-## Build and deployment
+## Edit a page
 
-`pnpm build` generates the static site in `dist/`. The deployment settings are in [`vercel.json`](vercel.json); the configured build command is `pnpm build` and the output folder is `dist`.
+| Change | Edit |
+| --- | --- |
+| Homepage thesis, method, questions | `client/src/content/home.ts` |
+| Homepage section order | `client/src/pages/Home.tsx` |
+| Section layout | The matching file in `client/src/components/home/` |
+| Biography | `draft/about.md` |
+| A job or project | `draft/projects/<name>.md` |
+| A note | `draft/notes/<name>.md` |
+| Email, LinkedIn, languages, tools | `draft/profile.json` |
+| Colour, type scale, spacing | `client/src/styles/tokens.css` |
 
-## Links
+A job file is served at `/work/<file-name>`. Set `kind: project` to serve it at `/projects/<file-name>` instead. A note needs `title`, `description`, and `date`.
 
-- Website: add the public URL here when deployment is ready.
-- GitHub repository: [yifan611/personal_website](https://github.com/yifan611/personal_website)
+`node_modules/` and `dist/` are not part of the repository. Vercel builds with `pnpm build` and publishes `dist/`.

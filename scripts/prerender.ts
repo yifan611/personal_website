@@ -46,7 +46,7 @@ function writeRedirect(from: string, to: string) {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="256x256" />
     <title>${escapeText(documentTitle("Yifan Yang"))}</title>
     <link rel="canonical" href="${escapeAttr(to)}" />
     <meta http-equiv="refresh" content="0; url=${escapeAttr(to)}" />
