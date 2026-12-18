@@ -1,54 +1,104 @@
-# personal_branding
+# Yifan Yang — Personal Website
 
-Public personal site for Yifan Yang. Biography, jobs, projects, and notes stay in `draft/`. The site renders them; it does not keep a second copy of that wording.
+A personal portfolio and writing site for Yifan Yang. It brings together a short biography, selected analytics work, independent projects, blog posts, and contact links.
 
-## Layout
+The site is built as a static website. Page content lives mainly in Markdown files under `draft/`, while the page layouts and visual design live in `client/src/`.
 
-| Path | Job |
+## What’s on the site
+
+- **Home** — introduction, approach to analytics, selected work, and topics being explored.
+- **About** — biography, education, career path, selected work, languages, and tools.
+- **Projects** — independently built products and tools, including Shining.
+- **Blog** — articles and notes on analytics, business domains, product work, and AI.
+- **Contact** — email and professional profile links.
+- **Work pages** — case studies for professional roles, linked from About and the home page.
+
+## Run locally
+
+You need Node.js and pnpm. From the repository root:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The development server updates the site as you edit files.
+
+## Update the content
+
+Most public content is kept in `draft/` so it can be edited without changing page components.
+
+| To update | Edit |
 | --- | --- |
-| `client/src/pages/` | Route pages. The home page only sets section order. |
-| `client/src/components/home/` | Homepage sections. |
-| `client/src/components/site/` | Header, footer, and links. |
-| `client/src/components/ui/` | Shared interface components. |
-| `client/src/content/` | Typed homepage and page chrome. |
-| `client/public/` | Static images and fonts, when there are any. |
-| `draft/` | About, projects, notes, profile, and `llms.txt`. |
-| `scripts/` | Reads `draft/` at build time and writes one HTML file per route. |
-| `tests/` | Checks that routes still match the draft files. |
-| `docs/` | How to edit a page. |
+| Home page wording and section labels | `client/src/content/home.ts` and `client/src/content/pages.ts` |
+| Biography and career path | `draft/about.md` |
+| Job case study | The matching file in `draft/projects/` |
+| Project such as Shining | The matching file in `draft/projects/` |
+| Email, LinkedIn, GitHub, languages, or tools | `draft/profile.json` |
+| Blog post | Add a Markdown file in `draft/notes/` |
+| Page layout or navigation | Files in `client/src/pages/` and `client/src/components/` |
+| Colors, typography, and spacing | `client/src/styles/tokens.css` and `client/src/styles/` |
 
-## Scripts
+### Add a project
 
-From `~/personal_branding`:
+Copy an existing file in `draft/projects/`, give the copy a descriptive filename, and set `kind: project` in its front matter. The filename becomes the page address, for example `draft/projects/my-tool.md` becomes `/projects/my-tool`.
 
-| Command | What it does |
+### Add a blog post
+
+Create a Markdown file in `draft/notes/` with a title, description, and date:
+
+```md
+---
+title: A clear title
+description: A short summary of the post.
+date: 2026-12-18
+draft: true
+---
+
+Write the post here.
+```
+
+Keep `draft: true` while the post is unfinished. Remove that line when it is ready to appear on the Blog page.
+
+For fuller editing guidance, see [`docs/editing.md`](docs/editing.md).
+
+## Useful commands
+
+| Command | Purpose |
 | --- | --- |
-| `pnpm dev` | Local site at http://127.0.0.1:5173/ |
-| `pnpm check` | TypeScript check |
-| `pnpm test` | Route and content checks |
-| `pnpm build` | Check, then production build with one HTML file per page |
-| `pnpm preview` | Serve the production build at http://127.0.0.1:4173/ |
-| `pnpm format` | Format the project with Prettier |
+| `pnpm dev` | Start the local development site |
+| `pnpm check` | Check TypeScript for errors |
+| `pnpm test` | Run content and route checks |
+| `pnpm build` | Create the static production site in `dist/` |
+| `pnpm preview` | Preview the production build locally |
+| `pnpm format` | Format project files with Prettier |
 
-`pnpm install` once, before the first `pnpm dev`.
+## Project structure
 
-## Edit a page
+```text
+client/
+  public/             Static images and icons
+  src/
+    components/       Shared site and home page components
+    content/          Home page copy, page labels, and routes
+    pages/            Page views
+    styles/           Global styles and design tokens
+docs/
+  editing.md          Detailed content editing guide
+draft/
+  about.md            Biography and career path
+  projects/           Work case studies and independent projects
+  notes/              Blog posts and the post template
+  profile.json        Contact details, languages, and tools
+scripts/              Content loading and static page generation
+tests/                Content checks
+```
 
-| Change | Edit |
-| --- | --- |
-| Homepage thesis, method, questions | `client/src/content/home.ts` |
-| Homepage section order | `client/src/pages/Home.tsx` |
-| Section layout | The matching file in `client/src/components/home/` |
-| Biography | `draft/about.md` |
-| A job or project | `draft/projects/<name>.md` |
-| A note | `draft/notes/<name>.md` |
-| Email, LinkedIn, languages, tools | `draft/profile.json` |
-| Colour, type scale, spacing | `client/src/styles/tokens.css` |
+## Build and deployment
 
-A job file is served at `/work/<file-name>`. Set `kind: project` to serve it at `/projects/<file-name>` instead. A note needs `title`, `description`, and `date`. `draft: true` keeps it off the site.
+`pnpm build` generates the static site in `dist/`. The deployment settings are in [`vercel.json`](vercel.json); the configured build command is `pnpm build` and the output folder is `dist`.
 
-More detail is in `docs/editing.md`.
+## Links
 
-## Deploy
-
-The production build is static HTML in `dist/`. Vercel uses `vercel.json`: build with `pnpm build`, publish `dist/`. Do not commit `node_modules/` or `dist/`.
+- Website: add the public URL here when deployment is ready.
+- GitHub repository: [yifan611/personal_website](https://github.com/yifan611/personal_website)
