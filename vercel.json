@@ -1,0 +1,18 @@
+{
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/about#work",
+      "permanent": false
+    },
+    {
+      "source": "/work/shining",
+      "destination": "/projects/shining",
+      "permanent": false
+    }
+  ]
+}

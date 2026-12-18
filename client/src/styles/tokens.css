@@ -1,0 +1,30 @@
+:root {
+  --ink: #684038;
+  --ink-2: #684038;
+  --muted: #7a564c;
+  --line: #ddd4cb;
+  --accent: #684038;
+  --paper: #f6f1ea;
+  --paper-2: #faf7f3;
+  --soft: #ebe4da;
+
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.25rem, 4.4vw, 3.45rem);
+  --text-chapter: clamp(1.5rem, 2.2vw, 2rem);
+  --text-claim: 1.15rem;
+  --text-body: 1.0625rem;
+  --text-aside: 0.75rem;
+
+  --sp-1: 0.75rem;
+  --sp-2: 1.15rem;
+  --sp-3: 2rem;
+  --sp-4: 3.25rem;
+  --sp-5: clamp(3.25rem, 7vw, 5.25rem);
+
+  --wrap: 68rem;
+  --measure: 38rem;
+  --gut: clamp(1.25rem, 4vw, 2.75rem);
+  --header-h: 4rem;
+}

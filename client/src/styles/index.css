@@ -1,0 +1,19 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-ink: #684038;
+  --color-ink-2: #684038;
+  --color-muted: #7a564c;
+  --color-line: #ddd4cb;
+  --color-accent: #684038;
+  --color-paper: #f6f1ea;
+  --color-paper-2: #faf7f3;
+  --color-soft: #ebe4da;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+}
+
+@import "./tokens.css";
+@import "./site.css";

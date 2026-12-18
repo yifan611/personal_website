@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Stay on this computer. A public repo should not include them.
+MASTER_PROMPT.md
+CONTENT_PROMPT.md
+SITE.md
+.cursor/
+.env
+.env.*
+*.pdf
