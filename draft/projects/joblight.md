@@ -1,5 +1,5 @@
 ---
-title: Shining
+title: JobLight
 description: A personal product for Yifan Yang’s own career path, in progress since July 2026.
 label: Independent build
 place: Personal project · Stockholm · from July 2026
@@ -17,7 +17,7 @@ tools:
 status: In progress. The application record is in use. The career-path analytics and LLM dashboard are part of the build, not a finished public demo.
 ---
 
-Shining is a personal product, not an employer. Since July 2026 I have been building it in Stockholm for my own career path: one place for the evidence, and a data workflow around it.
+JobLight is a personal product, not an employer. Since July 2026 I have been building it in Stockholm for my own career path: one place for the evidence, and a data workflow around it.
 
 ## What it does
 

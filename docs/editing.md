@@ -25,7 +25,7 @@ Contact details, languages, and tools live in `draft/profile.json`.
 - Project: same folder, with `kind: project`. It appears at `/projects/<file-name>`.
 - Note: add `draft/notes/<file-name>.md` with `title`, `description`, and `date`. Leave `draft: true` until it should be public. It appears at `/notes/<file-name>`.
 
-`/work` still opens About at the work list. `/work/shining` still opens `/projects/shining`.
+`/work` still opens About at the work list. `/work/joblight` still opens `/projects/joblight`.
 
 ## Check the result
 

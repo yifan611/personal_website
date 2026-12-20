@@ -7,16 +7,16 @@ export const home = {
   description:
     "Yifan Yang turns business and customer questions into measurable problems, clearer decisions, and better products.",
   hero: {
-    kicker: "AI  × Business × Data × Product",
+    kicker: "AI × Data × Business × Product",
     headline:
-      "I turn business and customer questions into measurable problems, clearer decisions, and better products.",
+      "Yifan Yang",
     actions: [
       { label: "Selected work", href: "#work" },
       { label: "About", href: "/about" },
     ],
   },
   introduction:
-    "I studied finance and brand management, then trained as a data analyst. Since 2023 the work has been in Stockholm: tracking and data quality, customer behaviour, and product and commercial questions. I’m interested in roles where that sequence stays intact.",
+    "Solve business questions, technology problems with data and AI for actionable insights, smarter decisions, and business impact.",
   now: {
     id: "now",
     currentTitle: "What I do now",

@@ -46,13 +46,20 @@ export function Now() {
             </ul>
           </>
         ) : null}
-        <SiteLink className={buttonVariants()} href={home.now.action.href}>
+        <SiteLink className={buttonVariants({ variant: "quiet" })} href={home.now.action.href}>
           {home.now.action.label}
         </SiteLink>
       </div>
       <aside className="now-note">
-        {/* A project demo, gif or video, goes here. */}
         <p className="kicker">About</p>
+        <SiteLink className="now-demo" href="/projects/joblight" aria-label="Open the JobLight project">
+          <img
+            src="/joblight-demo.jpg"
+            alt="JobLight turns one job posting into a connected application journey, from the job post through tracking, a role summary, a cover letter, interview prep, and feedback."
+            width="1024"
+            height="576"
+          />
+        </SiteLink>
         <p className="now-motto">{site.about.motto}</p>
         <p>{site.about.mottoText}</p>
       </aside>

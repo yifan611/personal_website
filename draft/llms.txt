@@ -16,7 +16,7 @@ Throughline: make the path from a question to a decision visible, starting with 
 - Circulaire, Stockholm — Data Analyst — Jun 2023–Jun 2024. Second-hand e-commerce. GA4 modelling in BigQuery, Looker Studio dashboards, hypothesis test of a website redesign, funnel metrics for campaigns, journey pain points, GCP project migration. The CV says campaign settings were adjusted and total cost reduced. No figure is published.
 - Rocket Revenue, Stockholm — Analytics Implementation Specialist — Jun 2024–Jan 2025. Swedish marketing agency, fintech and e-commerce clients. Measurement plans, browser, server, and offline conversion tracking, data quality across Shopify, GA4, Meta, and Google Ads, analysis dashboards, tracking documentation in Python from GTM JSON.
 - Brite Payments, Stockholm — Mar–Sep 2025. Open-banking payments. Public page uses the title Product Analyst. Other CVs for the same dates say Data Analyst. Work: a new business metric, multi-source modelling, dbt, an Airflow pipeline between Excel and dbt, dashboards, A/B test analysis, payment-journey pain points, incident analysis. No result figures are published.
-- Shining — personal project, Stockholm, from July 2026. Not an employer. Career-path product and a data workflow through to an LLM dashboard. In progress.
+- JobLight — personal project, Stockholm, from July 2026. Not an employer. Career-path product and a data workflow through to an LLM dashboard. In progress.
 
 ## Tools named on the CVs
 

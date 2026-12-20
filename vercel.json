@@ -10,9 +10,19 @@
       "permanent": false
     },
     {
-      "source": "/work/shining",
-      "destination": "/projects/shining",
+      "source": "/work/joblight",
+      "destination": "/projects/joblight",
       "permanent": false
+    },
+    {
+      "source": "/work/shining",
+      "destination": "/projects/joblight",
+      "permanent": true
+    },
+    {
+      "source": "/projects/shining",
+      "destination": "/projects/joblight",
+      "permanent": true
     }
   ]
 }

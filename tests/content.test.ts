@@ -31,7 +31,9 @@ describe("site content", () => {
     expect(site.about.motto).toBe("Make the path visible.");
     expect(site.profile.github).toBe("https://github.com/yifan611");
     expect(paths).not.toContain("/notes/template");
+    expect(paths).not.toContain("/work/joblight");
     expect(paths).not.toContain("/work/shining");
+    expect(paths).toContain("/projects/joblight");
 
     for (const file of files) {
       const slug = file.replace(/\.md$/, "");
@@ -45,7 +47,9 @@ describe("site content", () => {
   test("keeps the previous redirects and the facts file", () => {
     expect(redirects).toEqual([
       { from: "/work", to: "/about#work" },
-      { from: "/work/shining", to: "/projects/shining" },
+      { from: "/work/joblight", to: "/projects/joblight" },
+      { from: "/work/shining", to: "/projects/joblight" },
+      { from: "/projects/shining", to: "/projects/joblight" },
     ]);
     const facts = fs.readFileSync(path.join(root, "draft/llms.txt"), "utf8");
     expect(facts).toContain("Do not invent");

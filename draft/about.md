@@ -8,30 +8,30 @@ span:
   - "I studied finance and brand, then worked as an analyst in Stockholm."
   - "The work connects in that order: first whether the data can be trusted, then what customers did, then the product or commercial question."
 path:
-  - name: Donghua University
-    detail: Financial Management · 2011–2014
   - name: Rennes School of Business
-    detail: Brand Management · 2014–2016
+    detail: MSc in International Luxury and Brand Management
+  - name: Fashion Industry
+    detail: Merchandise Assistant, Sales Advisor
   - name: Hyper Island
     detail: Data Analyst program · 2021–2024
   - name: Volvo Group
-    detail: Data Analyst · 2023
+    detail: Data Analyst
     href: /work/volvo
   - name: Data Edge
-    detail: Data Analyst · 2023
+    detail: Data Analyst
     href: /work/data-edge
   - name: Circulaire
-    detail: Data Analyst · 2023–2024
+    detail: Data Analyst
     href: /work/circulaire
   - name: Rocket Revenue
-    detail: Implementation Specialist · 2024–2025
+    detail: Implementation Analytics Specialist
     href: /work/rocket-revenue
   - name: Brite Payments
-    detail: Product Analyst · 2025
+    detail: Product Analyst
     href: /work/brite
-  - name: Shining
-    detail: Personal product · from 2026
-    href: /projects/shining
+  - name: JobLight
+    detail: AI Personal Product
+    href: /projects/joblight
     current: true
 ---
 

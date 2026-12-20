@@ -31,7 +31,7 @@ export function SiteFooter() {
                 </svg>
               </a>
             ) : null}
-            <SiteLink className="site-foot-icon" href="/projects/shining" aria-label="Shining">
+            <SiteLink className="site-foot-icon" href="/projects/joblight" aria-label="JobLight">
               <svg viewBox="5.14 5.04 53.71 53.71" width="16" height="16" aria-hidden="true">
                 <g fill="currentColor" fillRule="evenodd" transform="translate(0 -1.7)">
                   <path d="M17 44V31.6C17 29.4 19.3 28.3 20.7 29.7L26.8 35.6 30.4 24.4C31 22.7 31.4 22.2 32 22.2 32.6 22.2 33 22.7 33.6 24.4L37.2 35.6 43.3 29.7C44.7 28.3 47 29.4 47 31.6V44H17zM15.6 45.3H48.4V47.7C48.4 48.6 47.7 49.3 46.8 49.3H17.2C16.3 49.3 15.6 48.6 15.6 47.7V45.3zM32 30.4 34.2 33.3 32 36.2 29.8 33.3z" />

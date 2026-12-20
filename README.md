@@ -4,7 +4,7 @@ The personal website of Yifan Yang.
 
 The site is organized around one line: **I turn business and customer questions into measurable problems, clearer decisions, and better products.** The public thread is **AI × Business × Data × Product**. The shorter form of that commitment is **Make the path visible**: analysis should help someone decide what to do next, not only describe what already happened.
 
-The path on the site is the one in the record. Yifan studied financial management at Donghua University and luxury brand management at Rennes School of Business, then the data analyst program at Hyper Island. Since 2023 the analytics work has been in Stockholm, from contract analysis through e-commerce, measurement implementation, and product analysis. Each job page says what was done, which tools were used, and where a result is unpublished. Shining, a personal product in progress, is the current work and is not an employer.
+The path on the site is the one in the record. Yifan studied financial management at Donghua University and luxury brand management at Rennes School of Business, then the data analyst program at Hyper Island. Since 2023 the analytics work has been in Stockholm, from contract analysis through e-commerce, measurement implementation, and product analysis. Each job page says what was done, which tools were used, and where a result is unpublished. JobLight, a personal product in progress, is the current work and is not an employer.
 
 The homepage states the idea and points to the work. About holds the biography and the path. Jobs, the project, and notes stay in `draft/` so the site does not keep a second copy of that wording.
 
@@ -16,11 +16,11 @@ The live address is added here when the site is deployed.
 
 **Home.** The headline, a portrait, what Yifan does now and previously, selected work, the working method (Frame, Measure, Interpret, Enable), and questions that are not yet essays. The header and footer are shared with the other pages.
 
-**About** (`/about`). Biography, the path from study through the Stockholm roles to Shining, selected work, and languages and tools. The homepage points here. This page holds the detail.
+**About** (`/about`). Biography, the path from study through the Stockholm roles to JobLight, selected work, and languages and tools. The homepage points here. This page holds the detail.
 
 **Work** (`/work/<name>`). One page for each role: Volvo Group, Data Edge, Circulaire, Rocket Revenue, and Brite Payments. `/work` opens the work list on About. A page stays at the level that is safe to share. Where a source states an outcome without a figure, the page does not add a number.
 
-**Projects** (`/projects` and `/projects/<name>`). Things Yifan is building. Shining is the published project and is marked in progress. `/work/shining` redirects to `/projects/shining`.
+**Projects** (`/projects` and `/projects/<name>`). Things Yifan is building. JobLight is the published project and is marked in progress. `/work/joblight` redirects to `/projects/joblight`.
 
 **Blog** (`/notes` and `/notes/<name>`). The navigation label is Blog. A note is a markdown file in `draft/notes/`. `draft: true` keeps it off the site. No note is published yet. The questions on the homepage are the list until one is written.
 

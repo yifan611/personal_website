@@ -101,7 +101,10 @@ a:focus-visible {
 }
 
 .hero {
-  padding-block: var(--sp-5) var(--sp-4);
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  padding-block: var(--sp-5);
   border-bottom: 1px solid var(--line);
 }
 
@@ -110,17 +113,26 @@ a:focus-visible {
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--sp-3);
   align-items: start;
+  width: min(100%, calc(9.25rem + var(--sp-3) + 27em));
 }
 
-.hero-title > .kicker,
-.hero-title > .lead,
-.hero-title > .actions {
-  grid-column: 2;
+.hero-heading .lead {
+  max-width: 27em;
+  margin-top: var(--sp-3);
+}
+
+.hero-heading .kicker {
+  font-weight: 700;
+}
+
+.hero-heading .lead.prose p {
+  color: color-mix(in srgb, var(--muted) 68%, var(--paper));
+  font-style: italic;
 }
 
 .hero-portrait {
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 1;
   width: 9.25rem;
   height: 9.25rem;
   align-self: start;
@@ -132,9 +144,14 @@ a:focus-visible {
   height: 100%;
 }
 
-.hero-title h1 {
+.hero-heading {
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.hero-heading .kicker {
+  margin: var(--sp-2) 0 0;
 }
 
 .now {
@@ -142,6 +159,11 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
   gap: var(--sp-4);
   align-items: start;
+}
+
+.now-list {
+  display: flex;
+  flex-direction: column;
 }
 
 .now-list h2 {
@@ -166,7 +188,7 @@ a:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
-.now-list a,
+.now-list a:not(.button):not(.button-quiet),
 .now-list strong {
   color: var(--ink);
   font-weight: 600;
@@ -174,7 +196,7 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.now-list a:hover {
+.now-list a:not(.button):not(.button-quiet):hover {
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
@@ -183,12 +205,26 @@ a:focus-visible {
   color: var(--ink-2);
 }
 
-.now-list .button {
+.now-list .button,
+.now-list .button-quiet {
+  align-self: flex-end;
   margin-top: var(--sp-3);
 }
 
 .now-note .kicker {
   margin-bottom: var(--sp-2);
+}
+
+.now-demo {
+  display: block;
+  margin: 0 0 var(--sp-3);
+}
+
+.now-demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
 }
 
 .now-motto {
@@ -261,30 +297,19 @@ a:focus-visible {
   align-items: center;
   min-height: 2.4rem;
   padding: 0.4rem 0.85rem;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: 0.55rem;
-  color: var(--ink);
-  background: var(--paper-2);
+  color: color-mix(in srgb, var(--muted) 58%, var(--paper));
+  background: transparent;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-decoration: none;
 }
 
-.button:hover {
-  border-color: var(--ink-2);
-  background: var(--ink-2);
-  color: var(--paper);
-}
-
-.button-quiet {
-  color: var(--ink);
-  background: transparent;
-  border-color: var(--line);
-}
-
+.button:hover,
 .button-quiet:hover {
-  color: var(--ink);
+  color: var(--muted);
   background: var(--soft);
   border-color: var(--line);
 }

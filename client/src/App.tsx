@@ -37,7 +37,6 @@ export function App() {
           <Route path="/" component={HomePage} />
           <Route path="/about" component={AboutPage} />
           <Route path="/projects" component={ProjectsPage} />
-          <Route path="/projects/:slug" component={ProjectPage} />
           <Route path="/notes" component={NotesPage} />
           <Route path="/notes/:slug" component={NotePage} />
           <Route path="/contact" component={ContactPage} />
@@ -46,6 +45,7 @@ export function App() {
               <Redirect href={redirect.to} />
             </Route>
           ))}
+          <Route path="/projects/:slug" component={ProjectPage} />
           <Route path="/work/:slug" component={WorkPage} />
           <Route component={NotFoundPage} />
         </Switch>
