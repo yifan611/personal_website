@@ -81,6 +81,6 @@ fs.writeFileSync(
 );
 
 for (const redirect of redirects) writeRedirect(redirect.from, redirect.to);
-fs.copyFileSync(path.join(root, "draft", "llms.txt"), path.join(dist, "llms.txt"));
+fs.writeFileSync(path.join(dist, "llms.txt"), `${site.facts}\n`);
 
 console.log(`Prerendered ${routes.length} pages, ${redirects.length} redirects, and llms.txt.`);

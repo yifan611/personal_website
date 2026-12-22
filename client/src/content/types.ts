@@ -54,8 +54,47 @@ export type Note = {
 export type SiteContent = {
   profile: Profile;
   about: About;
+  home: HomeContent;
   entries: WorkEntry[];
   notes: Note[];
+  facts: string;
+};
+
+export type TextPart = string | { text: string; href: string };
+
+export type HomeContent = {
+  title: string;
+  description: string;
+  hero: {
+    kicker: string;
+    headline: string;
+    actions: { label: string; href: string }[];
+  };
+  introduction: string;
+  now: {
+    id: string;
+    currentTitle: string;
+    previousTitle: string;
+    action: { label: string; href: string };
+  };
+  work: {
+    id: string;
+    kicker: string;
+    title: string;
+    lead: TextPart[];
+  };
+  approach: {
+    id: string;
+    kicker: string;
+    title: string;
+    steps: { name: string; text: string }[];
+  };
+  exploring: {
+    kicker: string;
+    title: string;
+    lead: TextPart[];
+    topics: { title: string; text: string }[];
+  };
 };
 
 export type PageMeta = {

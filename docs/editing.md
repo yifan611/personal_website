@@ -11,18 +11,17 @@ Open http://127.0.0.1:5173/
 
 ## Where wording lives
 
-Homepage sentences live in `client/src/content/home.ts`. `client/src/pages/Home.tsx` only chooses the order of the sections. Each section’s layout is the matching component in `client/src/components/home/`.
+Everything about Yifan lives in `draft/me.md`. The site reads that file when it starts and again when it builds. Homepage sentences, About, jobs, JobLight, contact facts, and `llms.txt` all come from it.
 
-About, each job, each project, and each note live in `draft/`. The site reads those files when it starts and again when it builds. Do not paste the same paragraph into a component.
+`client/src/pages/Home.tsx` only chooses the order of the homepage sections. Each section’s layout is the matching component in `client/src/components/home/`.
 
-Page titles and short labels that are not part of a case study live in `client/src/content/pages.ts`.
+Page titles and short labels that are not personal facts live in `client/src/content/pages.ts`.
 
-Contact details, languages, and tools live in `draft/profile.json`.
+Writing reminders live at the top of `draft/me.md` and in `docs/content.md`.
 
 ## Add a page
 
-- Job: copy a file in `draft/projects/`, keep `kind` unset or set it to `work`, and give it the next `order`. It appears at `/work/<file-name>` and in the selected-work lists.
-- Project: same folder, with `kind: project`. It appears at `/projects/<file-name>`.
+- Job or project: add an entry in `draft/me.md`, with a matching `<!-- entry:slug -->` section. A job appears at `/work/<slug>`. Set `kind: project` to serve it at `/projects/<slug>`.
 - Note: add `draft/notes/<file-name>.md` with `title`, `description`, and `date`. Leave `draft: true` until it should be public. It appears at `/notes/<file-name>`.
 
 `/work` still opens About at the work list. `/work/joblight` still opens `/projects/joblight`.

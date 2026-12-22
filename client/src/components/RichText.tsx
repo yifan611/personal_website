@@ -1,4 +1,4 @@
-import type { TextPart } from "@/content/home";
+import type { TextPart } from "@/content/types";
 import { SiteLink } from "./site/SiteLink";
 
 export function RichText({ parts }: { parts: readonly TextPart[] }) {

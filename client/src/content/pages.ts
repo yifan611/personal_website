@@ -1,4 +1,4 @@
-import type { TextPart } from "./home";
+import type { TextPart } from "./types";
 
 /** Page chrome. Biography, jobs, projects, and notes stay in `draft/`. */
 

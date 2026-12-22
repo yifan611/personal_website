@@ -2,6 +2,4 @@ node_modules
 dist
 draft
 pnpm-lock.yaml
-MASTER_PROMPT.md
-CONTENT_PROMPT.md
-SITE.md
+.cursor

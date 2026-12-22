@@ -1,7 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import type { About, Note, Profile, SiteContent, WorkEntry, WorkKind } from "../client/src/content/types";
+import type {
+  About,
+  HomeContent,
+  Note,
+  Profile,
+  SiteContent,
+  TextPart,
+  WorkEntry,
+  WorkKind,
+} from "../client/src/content/types";
 
 export type LoadedDraft = {
   site: SiteContent;
@@ -39,31 +48,59 @@ function dateStamp(value: unknown, file: string) {
   return date.toISOString().slice(0, 10);
 }
 
-function loadProfile(file: string): Profile {
-  const data = asRecord(JSON.parse(read(file)), file);
-  return {
-    name: text(data, "name", file),
-    email: text(data, "email", file),
-    linkedin: text(data, "linkedin", file),
-    github: text(data, "github", file),
-    location: text(data, "location", file),
-    languages: strings(data, "languages", file),
-    tools: strings(data, "tools", file),
-  };
+function parts(value: unknown, file: string): TextPart[] {
+  if (!Array.isArray(value)) throw new Error(`${file} is missing a text list`);
+  return value.map((item, index) => {
+    if (typeof item === "string") return item;
+    const record = asRecord(item, `${file} text ${index + 1}`);
+    return { text: text(record, "text", file), href: text(record, "href", file) };
+  });
 }
 
-function loadAbout(file: string): About {
+function section(body: string, marker: string, file: string) {
+  const token = `<!-- ${marker} -->`;
+  const start = body.indexOf(token);
+  if (start < 0) throw new Error(`${file} is missing ${token}`);
+  const after = body.slice(start + token.length);
+  const next = after.search(/\n<!-- (?:about|llms|entry:[a-z0-9-]+) -->/);
+  return (next === -1 ? after : after.slice(0, next)).trim();
+}
+
+function loadMe(file: string): Omit<SiteContent, "notes"> {
   const parsed = matter(read(file));
   const data = asRecord(parsed.data, file);
-  const pathValue = data.path;
+  const profileData = asRecord(data.profile, file);
+  const aboutData = asRecord(data.about, file);
+  const homeData = asRecord(data.home, file);
+  const hero = asRecord(homeData.hero, file);
+  const now = asRecord(homeData.now, file);
+  const nowAction = asRecord(now.action, file);
+  const work = asRecord(homeData.work, file);
+  const approach = asRecord(homeData.approach, file);
+  const exploring = asRecord(homeData.exploring, file);
+  const pathValue = aboutData.path;
   if (!Array.isArray(pathValue)) throw new Error(`${file} is missing path`);
-  return {
-    title: text(data, "title", file),
-    description: text(data, "description", file),
-    intro: text(data, "intro", file),
-    motto: text(data, "motto", file),
-    mottoText: text(data, "mottoText", file),
-    span: strings(data, "span", file),
+  if (!Array.isArray(data.entries)) throw new Error(`${file} is missing entries`);
+  if (!Array.isArray(hero.actions)) throw new Error(`${file} is missing home actions`);
+  if (!Array.isArray(approach.steps)) throw new Error(`${file} is missing method steps`);
+  if (!Array.isArray(exploring.topics)) throw new Error(`${file} is missing questions`);
+
+  const profile: Profile = {
+    name: text(profileData, "name", file),
+    email: text(profileData, "email", file),
+    linkedin: text(profileData, "linkedin", file),
+    github: text(profileData, "github", file),
+    location: text(profileData, "location", file),
+    languages: strings(profileData, "languages", file),
+    tools: strings(profileData, "tools", file),
+  };
+  const about: About = {
+    title: text(aboutData, "title", file),
+    description: text(aboutData, "description", file),
+    intro: text(aboutData, "intro", file),
+    motto: text(aboutData, "motto", file),
+    mottoText: text(aboutData, "mottoText", file),
+    span: strings(aboutData, "span", file),
     path: pathValue.map((stop, index) => {
       const item = asRecord(stop, `${file} path ${index + 1}`);
       return {
@@ -73,33 +110,77 @@ function loadAbout(file: string): About {
         current: item.current === true,
       };
     }),
-    body: parsed.content.trim(),
+    body: section(parsed.content, "about", file),
   };
-}
+  const home: HomeContent = {
+    title: text(homeData, "title", file),
+    description: text(homeData, "description", file),
+    hero: {
+      kicker: text(hero, "kicker", file),
+      headline: text(hero, "headline", file),
+      actions: hero.actions.map((action, index) => {
+        const item = asRecord(action, `${file} action ${index + 1}`);
+        return { label: text(item, "label", file), href: text(item, "href", file) };
+      }),
+    },
+    introduction: text(homeData, "introduction", file),
+    now: {
+      id: text(now, "id", file),
+      currentTitle: text(now, "currentTitle", file),
+      previousTitle: text(now, "previousTitle", file),
+      action: { label: text(nowAction, "label", file), href: text(nowAction, "href", file) },
+    },
+    work: {
+      id: text(work, "id", file),
+      kicker: text(work, "kicker", file),
+      title: text(work, "title", file),
+      lead: parts(work.lead, file),
+    },
+    approach: {
+      id: text(approach, "id", file),
+      kicker: text(approach, "kicker", file),
+      title: text(approach, "title", file),
+      steps: approach.steps.map((step, index) => {
+        const item = asRecord(step, `${file} step ${index + 1}`);
+        return { name: text(item, "name", file), text: text(item, "text", file) };
+      }),
+    },
+    exploring: {
+      kicker: text(exploring, "kicker", file),
+      title: text(exploring, "title", file),
+      lead: parts(exploring.lead, file),
+      topics: exploring.topics.map((topic, index) => {
+        const item = asRecord(topic, `${file} topic ${index + 1}`);
+        return { title: text(item, "title", file), text: text(item, "text", file) };
+      }),
+    },
+  };
+  const entries: WorkEntry[] = data.entries.map((entry, index) => {
+    const item = asRecord(entry, `${file} entry ${index + 1}`);
+    const slug = text(item, "slug", file);
+    const kindValue = item.kind ?? "work";
+    if (kindValue !== "work" && kindValue !== "project") {
+      throw new Error(`${file} has an unknown kind for ${slug}`);
+    }
+    const order = item.order;
+    if (typeof order !== "number") throw new Error(`${file} is missing order for ${slug}`);
+    return {
+      slug,
+      title: text(item, "title", file),
+      description: text(item, "description", file),
+      label: text(item, "label", file),
+      place: text(item, "place", file),
+      role: text(item, "role", file),
+      order,
+      kind: kindValue as WorkKind,
+      summary: text(item, "summary", file),
+      tools: strings(item, "tools", file),
+      status: text(item, "status", file),
+      body: section(parsed.content, `entry:${slug}`, file),
+    };
+  });
 
-function loadWork(file: string): WorkEntry {
-  const parsed = matter(read(file));
-  const data = asRecord(parsed.data, file);
-  const kindValue = data.kind ?? "work";
-  if (kindValue !== "work" && kindValue !== "project") {
-    throw new Error(`${file} has an unknown kind`);
-  }
-  const order = data.order;
-  if (typeof order !== "number") throw new Error(`${file} is missing order`);
-  return {
-    slug: path.basename(file, ".md"),
-    title: text(data, "title", file),
-    description: text(data, "description", file),
-    label: text(data, "label", file),
-    place: text(data, "place", file),
-    role: text(data, "role", file),
-    order,
-    kind: kindValue as WorkKind,
-    summary: text(data, "summary", file),
-    tools: strings(data, "tools", file),
-    status: text(data, "status", file),
-    body: parsed.content.trim(),
-  };
+  return { profile, about, home, entries, facts: section(parsed.content, "llms", file) };
 }
 
 function loadNote(file: string): Note | null {
@@ -126,23 +207,16 @@ function markdownFiles(dir: string) {
 
 export function loadDraft(root: string): LoadedDraft {
   const draft = path.join(root, "draft");
-  const profileFile = path.join(draft, "profile.json");
-  const aboutFile = path.join(draft, "about.md");
-  const llmsFile = path.join(draft, "llms.txt");
-  const projectFiles = markdownFiles(path.join(draft, "projects"));
+  const meFile = path.join(draft, "me.md");
   const noteFiles = markdownFiles(path.join(draft, "notes"));
   const notes = noteFiles
     .map(loadNote)
     .filter((note): note is Note => note !== null)
     .sort((a, b) => b.date.localeCompare(a.date));
+  const me = loadMe(meFile);
 
   return {
-    site: {
-      profile: loadProfile(profileFile),
-      about: loadAbout(aboutFile),
-      entries: projectFiles.map(loadWork),
-      notes,
-    },
-    files: [profileFile, aboutFile, llmsFile, ...projectFiles, ...noteFiles],
+    site: { ...me, notes },
+    files: [meFile, ...noteFiles],
   };
 }

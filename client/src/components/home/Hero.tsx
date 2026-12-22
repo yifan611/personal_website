@@ -1,6 +1,6 @@
 import { buttonVariants } from "@/components/ui/button";
 import { SiteLink } from "@/components/site/SiteLink";
-import { home } from "@/content/home";
+import { site } from "@/content/site";
 
 export function Hero() {
   return (
@@ -11,14 +11,14 @@ export function Hero() {
         </div>
         <div className="hero-heading">
           <h1 className="display" id="thesis">
-            {home.hero.headline}
+            {site.home.hero.headline}
           </h1>
-          <p className="kicker">{home.hero.kicker}</p>
+          <p className="kicker">{site.home.hero.kicker}</p>
           <div className="lead prose">
-            <p>{home.introduction}</p>
+            <p>{site.home.introduction}</p>
           </div>
           <div className="actions">
-            {home.hero.actions.map((action) => (
+            {site.home.hero.actions.map((action) => (
               <SiteLink
                 key={action.href}
                 className={buttonVariants({ variant: "quiet" })}

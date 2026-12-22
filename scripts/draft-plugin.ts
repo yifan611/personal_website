@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
 import { loadDraft } from "./draft";
@@ -27,7 +26,7 @@ export function draftContentPlugin(root: string): Plugin {
           return;
         }
         res.setHeader("content-type", "text/plain; charset=utf-8");
-        res.end(fs.readFileSync(path.join(draftDir, "llms.txt")));
+        res.end(`${loadDraft(root).site.facts}\n`);
       });
     },
     handleHotUpdate(ctx) {

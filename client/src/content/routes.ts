@@ -1,4 +1,3 @@
-import { home } from "./home";
 import { pages } from "./pages";
 import type { PageMeta, SiteContent } from "./types";
 
@@ -16,7 +15,7 @@ export function projectsOf(site: SiteContent) {
 
 export function allRoutes(site: SiteContent): PageMeta[] {
   return [
-    { path: "/", title: home.title, description: home.description },
+    { path: "/", title: site.home.title, description: site.home.description },
     { path: "/about", title: site.about.title, description: site.about.description },
     {
       path: "/projects",

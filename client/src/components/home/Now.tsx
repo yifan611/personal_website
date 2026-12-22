@@ -1,6 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
 import { SiteLink } from "@/components/site/SiteLink";
-import { home } from "@/content/home";
 import { site } from "@/content/site";
 import type { AboutStop } from "@/content/types";
 
@@ -20,12 +19,12 @@ export function Now() {
   const previous = stops.filter((stop) => stop.href && !stop.current).slice().reverse();
 
   return (
-    <section className="shell section now" id={home.now.id} aria-labelledby="now-title">
+    <section className="shell section now" id={site.home.now.id} aria-labelledby="now-title">
       <div className="now-list">
         {current.length > 0 ? (
           <>
             <h2 className="chapter" id="now-title">
-              {home.now.currentTitle}
+              {site.home.now.currentTitle}
             </h2>
             <ul>
               {current.map((stop) => (
@@ -37,7 +36,7 @@ export function Now() {
         {previous.length > 0 ? (
           <>
             <h2 className="chapter" id={current.length > 0 ? undefined : "now-title"}>
-              {home.now.previousTitle}
+              {site.home.now.previousTitle}
             </h2>
             <ul>
               {previous.map((stop) => (
@@ -46,8 +45,8 @@ export function Now() {
             </ul>
           </>
         ) : null}
-        <SiteLink className={buttonVariants({ variant: "quiet" })} href={home.now.action.href}>
-          {home.now.action.label}
+        <SiteLink className={buttonVariants({ variant: "quiet" })} href={site.home.now.action.href}>
+          {site.home.now.action.label}
         </SiteLink>
       </div>
       <aside className="now-note">
