@@ -2,6 +2,8 @@
 
 `draft/me.md` is the only source for anything about Yifan. The website reads that file and places selected parts on each page. Do not copy the same biography into another file.
 
+That full source file stays private. The public note is `draft/SOURCE.md`.
+
 The top of `draft/me.md` holds the writing reminders: rules, logic, psychology, and voice.
 
 ## What a reader should understand

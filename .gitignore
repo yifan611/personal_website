@@ -4,6 +4,7 @@ dist/
 .DS_Store
 
 # Stay on this computer. A public repo should not include them.
+draft/me.md
 .cursor/
 .env
 .env.*

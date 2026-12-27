@@ -1,5 +1,3 @@
-import { buttonVariants } from "@/components/ui/button";
-import { SiteLink } from "@/components/site/SiteLink";
 import { site } from "@/content/site";
 
 export function Hero() {
@@ -16,17 +14,6 @@ export function Hero() {
           <p className="kicker">{site.home.hero.kicker}</p>
           <div className="lead prose">
             <p>{site.home.introduction}</p>
-          </div>
-          <div className="actions">
-            {site.home.hero.actions.map((action) => (
-              <SiteLink
-                key={action.href}
-                className={buttonVariants({ variant: "quiet" })}
-                href={action.href}
-              >
-                {action.label}
-              </SiteLink>
-            ))}
           </div>
         </div>
       </div>

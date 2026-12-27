@@ -68,7 +68,6 @@ export type HomeContent = {
   hero: {
     kicker: string;
     headline: string;
-    actions: { label: string; href: string }[];
   };
   introduction: string;
   now: {

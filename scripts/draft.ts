@@ -81,7 +81,6 @@ function loadMe(file: string): Omit<SiteContent, "notes"> {
   const pathValue = aboutData.path;
   if (!Array.isArray(pathValue)) throw new Error(`${file} is missing path`);
   if (!Array.isArray(data.entries)) throw new Error(`${file} is missing entries`);
-  if (!Array.isArray(hero.actions)) throw new Error(`${file} is missing home actions`);
   if (!Array.isArray(approach.steps)) throw new Error(`${file} is missing method steps`);
   if (!Array.isArray(exploring.topics)) throw new Error(`${file} is missing questions`);
 
@@ -118,10 +117,6 @@ function loadMe(file: string): Omit<SiteContent, "notes"> {
     hero: {
       kicker: text(hero, "kicker", file),
       headline: text(hero, "headline", file),
-      actions: hero.actions.map((action, index) => {
-        const item = asRecord(action, `${file} action ${index + 1}`);
-        return { label: text(item, "label", file), href: text(item, "href", file) };
-      }),
     },
     introduction: text(homeData, "introduction", file),
     now: {

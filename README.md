@@ -6,7 +6,7 @@ The site is organized around one line: **I turn business and customer questions 
 
 The path on the site is the one in the record. Yifan studied financial management at Donghua University and luxury brand management at Rennes School of Business, then the data analyst program at Hyper Island. Since 2023 the analytics work has been in Stockholm, from contract analysis through e-commerce, measurement implementation, and product analysis. Each job page says what was done, which tools were used, and where a result is unpublished. JobLight, a personal product in progress, is the current work and is not an employer.
 
-The homepage states the idea and points to the work. About holds the biography and the path. Everything about Yifan stays in `draft/me.md` so the site does not keep a second copy of that wording. Notes stay in `draft/notes/`.
+The homepage states the idea and points to the work. About holds the biography and the path. The full experience source stays private. The public note is `draft/SOURCE.md`. Notes stay in `draft/notes/`.
 
 Repository: [github.com/yifan611/personal_website](https://github.com/yifan611/personal_website)
 
@@ -32,7 +32,7 @@ The live address is added here when the site is deployed.
 
 - Frontend: React 18, TypeScript, Vite, Tailwind CSS v4, and a small shadcn-style button
 - Routing: Wouter, with one static HTML file per route written at build time
-- Content: `draft/me.md` and notes in `draft/notes/`, read at dev and build time
+- Content: a private `draft/me.md` on this computer, plus notes in `draft/notes/`. The public note is `draft/SOURCE.md`.
 - Deployment: static output in `dist/`, published with the settings in `vercel.json`
 - Checks: `pnpm check` for TypeScript, `pnpm test` for routes and draft content
 
@@ -63,7 +63,7 @@ client/src/components/home/   One homepage section each
 client/src/components/site/   Header, footer, and links
 client/src/content/       Page labels
 client/public/            Portrait and tab icon
-draft/me.md               The only source for profile, work, and homepage wording
+draft/SOURCE.md           Public note: the full source is private
 draft/notes/              Blog notes
 scripts/                  Reads draft/ and writes one HTML file per route
 tests/                    Checks that routes still match the draft files
@@ -75,12 +75,12 @@ docs/content.md           How to write the profile and pages
 
 | Change | Edit |
 | --- | --- |
-| Anything about Yifan | `draft/me.md` |
+| Anything about Yifan | private `draft/me.md` on this computer |
 | Homepage section order | `client/src/pages/Home.tsx` |
 | Section layout | The matching file in `client/src/components/home/` |
 | A note | `draft/notes/<name>.md` |
 | Colour, type scale, spacing | `client/src/styles/tokens.css` |
 
-A job entry in `draft/me.md` is served at `/work/<slug>`. Set `kind: project` to serve it at `/projects/<slug>` instead. A note needs `title`, `description`, and `date`.
+A job entry in the private source file is served at `/work/<slug>`. Set `kind: project` to serve it at `/projects/<slug>` instead. A note needs `title`, `description`, and `date`.
 
 `node_modules/` and `dist/` are not part of the repository. Vercel builds with `pnpm build` and publishes `dist/`.

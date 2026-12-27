@@ -11,7 +11,7 @@ Open http://127.0.0.1:5173/
 
 ## Where wording lives
 
-Everything about Yifan lives in `draft/me.md`. The site reads that file when it starts and again when it builds. Homepage sentences, About, jobs, JobLight, contact facts, and `llms.txt` all come from it.
+Everything about Yifan lives in the private file `draft/me.md`. The site reads that file when it starts and again when it builds. Homepage sentences, About, jobs, JobLight, contact facts, and `llms.txt` all come from it. The public repository shows `draft/SOURCE.md` instead of the full source.
 
 `client/src/pages/Home.tsx` only chooses the order of the homepage sections. Each section’s layout is the matching component in `client/src/components/home/`.
 
